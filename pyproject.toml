@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tview"
+version = "0.1.0"
+description = "A lightweight terminal viewer for Markdown, PDF, JSON, CSV, and text files."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "nhrx1337" }]
+keywords = ["terminal", "viewer", "markdown", "pdf", "cli", "tui"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Utilities",
+]
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4.0"]
+
+[project.scripts]
+tview = "tview.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tview*"]
